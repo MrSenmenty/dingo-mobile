@@ -3,17 +3,30 @@ import {colors} from "@/theme/colors";
 import {DingoLogo} from "@/components/DingoLogo";
 import {Link} from "expo-router";
 import {useState} from 'react';
+import {useAuth} from "@/contexts/AuthContext";
+import {authService} from "@/services/authService";
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
 export default function LoginScreen() {
     const [email, setEmail] = useState('');
-    const loading = false;
+    const [loading, setLoading] = useState(false);
+    const {signIn} = useAuth();
     // attention à l'ordre
     const isEmailValid = EMAIL_REGEX.test(email.trim());
     const isDisabled = !isEmailValid || loading;
 
-    function sendLink() {
+    async function sendLink() {
+        if (isDisabled) {
+            return;
+        }
+        setLoading(true);
+        try {
+            await authService.requestMagicLink(email.trim());
+            signIn();
+        } finally {
+            setLoading(false);
+        }
         console.log('Envoi du lien à :', email);
     }
 
