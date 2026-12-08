@@ -1,5 +1,13 @@
-import { Placeholder } from '@/components/Placeholder';
+import {useAuth} from "@/contexts/AuthContext";
+import {AppButton} from "@/components/common";
 
 export default function ProfilScreen() {
-  return <Placeholder title="Profil" subtitle="Ton profil et tes statuts arrivent bientôt" />;
+    const {signOut} = useAuth();
+
+    function logout() {
+        signOut();
+    }
+    return <AppButton title="Me déconnecter"
+                      displayType={"outline"}
+                      onPress={logout}/>
 }

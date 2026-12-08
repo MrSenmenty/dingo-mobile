@@ -22,10 +22,10 @@ function RootNavigator() {
                 contentStyle: { backgroundColor: colors.background },
             }}
         >
-            <Stack.Protected guard={isLoggedIn}>
+            <Stack.Protected guard={isLoggedIn} redirectTo="/login">
                 <Stack.Screen name="(tabs)" />
             </Stack.Protected>
-            <Stack.Protected guard={!isLoggedIn}>
+            <Stack.Protected guard={!isLoggedIn} redirectTo="/">
                 <Stack.Screen name="(auth)" />
             </Stack.Protected>
         </Stack>

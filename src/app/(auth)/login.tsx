@@ -1,10 +1,11 @@
-import {KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
+import {KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View} from 'react-native';
 import {colors} from "@/theme/colors";
 import {DingoLogo} from "@/components/DingoLogo";
 import {Link} from "expo-router";
 import {useState} from 'react';
 import {useAuth} from "@/contexts/AuthContext";
 import {authService} from "@/services/authService";
+import {AppButton} from "@/components/common";
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
@@ -12,7 +13,6 @@ export default function LoginScreen() {
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
     const {signIn} = useAuth();
-    // attention à l'ordre
     const isEmailValid = EMAIL_REGEX.test(email.trim());
     const isDisabled = !isEmailValid || loading;
 
@@ -27,7 +27,6 @@ export default function LoginScreen() {
         } finally {
             setLoading(false);
         }
-        console.log('Envoi du lien à :', email);
     }
 
     return (
@@ -65,11 +64,12 @@ export default function LoginScreen() {
                         autoCapitalize="none"
                         autoCorrect={false}
                     />
-                    <Pressable style={[styles.button, isDisabled && styles.buttonDisabled]}
-                               onPress={sendLink}
-                               disabled={isDisabled}>
-                        <Text style={styles.buttonText}>Recevoir mon lien de connexion</Text>
-                    </Pressable>
+                    <AppButton title="Recevoir mon lien de connexion"
+                               disabled={isDisabled}
+                               loading={loading}
+                               loadingText="Envoi en cours…"
+                               onPress={sendLink}/>
+
                     <Text style={styles.noPassword}>Pas de mot de passe : on t'envoie un lien par e-mail, tu cliques, tu
                         es connecté.</Text>
                     <Link href="/register" style={styles.link}>
@@ -153,18 +153,6 @@ const styles = StyleSheet.create({
         color: colors.text,
         fontSize: 16,
     },
-    button: {
-        height: 50,
-        borderRadius: 10,
-        backgroundColor: colors.primary,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    buttonText: {
-        color: colors.onPrimary,
-        fontSize: 16,
-        fontWeight: '700',
-    },
     noPassword: {
         margin: 0,
         fontSize: 12,
@@ -174,8 +162,5 @@ const styles = StyleSheet.create({
         color: colors.text,
         fontWeight: '700',
         alignSelf: 'center',
-    },
-    buttonDisabled: {
-        opacity: 0.5
     }
 });
